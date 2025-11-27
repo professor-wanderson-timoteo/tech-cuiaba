@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Tech & Inovação Cuiabá 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --text-primary: #0f172a;
+            --accent: #2563eb;
+            --card-bg: #ffffff;
+            --border-radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --text-primary: #f1f5f9;
+            --card-bg: #1e293b;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary), #e0e7ff);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+
+        .signup-container {
+            max-width: 450px;
+            width: 90%;
+            margin: auto;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 3rem;
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .signup-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .signup-header p {
+            color: var(--text-primary);
+            opacity: 0.8;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--border-radius);
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 2.5rem;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input {
+            margin-top: 0.3rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            border-color: #ef4444 !important;
+        }
+
+        .success {
+            border-color: #10b981 !important;
+        }
+
+        @media (max-width: 480px) {
+            .signup-container {
+                margin-top: 2rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="theme-toggle" id="themeToggle">
+        <span class="material-icons">light_mode</span>
+    </button>
+
+    <div class="signup-container">
+        <div class="signup-header">
+            <h1>Crie sua conta</h1>
+            <p>Junte-se ao maior evento de tecnologia do Centro-Oeste</p>
+        </div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="name">Nome completo</label>
+                <input type="text" id="name" class="form-control" placeholder="Seu nome completo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" class="form-control" placeholder="Crie uma senha" required>
+                <button type="button" class="password-toggle" id="passwordToggle1">
+                    <span class="material-icons">visibility_off</span>
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirmar senha</label>
+                <input type="password" id="confirmPassword" class="form-control" placeholder="Confirme sua senha"
+                    required>
+                <button type="button" class="password-toggle" id="passwordToggle2">
+                    <span class="material-icons">visibility_off</span>
+                </button>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">Aceito os <a href="termos.html">Termos de Uso</a> e a <a href="politica.html">Política de
+                        Privacidade</a></label>
+            </div>
+
+            <button type="submit" class="btn">Criar conta</button>
+        </form>
+
+        <div class="form-footer">
+            <p>Já tem conta? <a href="login.html">Faça login</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+        if (savedTheme === 'dark' || (!savedTheme && prefersDarkScheme.matches)) {
+            body.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<span class="material-icons">dark_mode</span>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<span class="material-icons">light_mode</span>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<span class="material-icons">dark_mode</span>';
+            }
+        });
+
+        // Password visibility toggle
+        const passwordToggle1 = document.getElementById('passwordToggle1');
+        const passwordInput1 = document.getElementById('password');
+        const passwordToggle2 = document.getElementById('passwordToggle2');
+        const passwordInput2 = document.getElementById('confirmPassword');
+
+        function togglePasswordVisibility(toggleBtn, input) {
+            const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+            input.setAttribute('type', type);
+
+            if (type === 'password') {
+                toggleBtn.innerHTML = '<span class="material-icons">visibility_off</span>';
+            } else {
+                toggleBtn.innerHTML = '<span class="material-icons">visibility</span>';
+            }
+        }
+
+        passwordToggle1.addEventListener('click', () => {
+            togglePasswordVisibility(passwordToggle1, passwordInput1);
+        });
+
+        passwordToggle2.addEventListener('click', () => {
+            togglePasswordVisibility(passwordToggle2, passwordInput2);
+        });
+
+        // Form validation
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirmPassword');
+            const terms = document.getElementById('terms');
+
+            // Reset classes
+            [name, email, password, confirmPassword].forEach(field => {
+                field.classList.remove('error', 'success');
+            });
+
+            let isValid = true;
+
+            // Validate name
+            if (name.value.trim() === '') {
+                name.classList.add('error');
+                isValid = false;
+            } else {
+                name.classList.add('success');
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                email.classList.add('error');
+                isValid = false;
+            } else {
+                email.classList.add('success');
+            }
+
+            // Validate password
+            if (password.value.length < 6) {
+                password.classList.add('error');
+                isValid = false;
+            } else {
+                password.classList.add('success');
+            }
+
+            // Validate confirm password
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.classList.add('error');
+                isValid = false;
+            } else {
+                confirmPassword.classList.add('success');
+            }
+
+            // Validate terms
+            if (!terms.checked) {
+                terms.style.borderColor = '#ef4444';
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('Conta criada com sucesso! Bem-vindo ao Tech & Inovação Cuiabá 2025!');
+                // In a real app, you would submit the form here
+            }
+        });
+
+        // Real-time validation
+        document.getElementById('name').addEventListener('input', function () {
+            if (this.value.trim() !== '') {
+                this.classList.add('success');
+                this.classList.remove('error');
+            } else {
+                this.classList.add('error');
+                this.classList.remove('success');
+            }
+        });
+
+        document.getElementById('email').addEventListener('input', function () {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailRegex.test(this.value)) {
+                this.classList.add('success');
+                this.classList.remove('error');
+            } else {
+                this.classList.add('error');
+                this.classList.remove('success');
+            }
+        });
+
+        document.getElementById('password').addEventListener('input', function () {
+            if (this.value.length >= 6) {
+                this.classList.add('success');
+                this.classList.remove('error');
+            } else {
+                this.classList.add('error');
+                this.classList.remove('success');
+            }
+        });
+
+        document.getElementById('confirmPassword').addEventListener('input', function () {
+            const password = document.getElementById('password').value;
+            if (this.value === password && password !== '') {
+                this.classList.add('success');
+                this.classList.remove('error');
+            } else {
+                this.classList.add('error');
+                this.classList.remove('success');
+            }
+        });
+    </script>
+</body>
+
+</html>
